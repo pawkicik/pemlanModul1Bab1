@@ -1,27 +1,31 @@
 // Modul 1 Bab 1
 
+import java.util.Scanner;
+
 public class MainMobil {
   public static void main (String[] args) {
-    // instan objek bernama m1
-    Mobil m1  = new Mobil();
-    m1.setKecepatan(50);
-    m1.setManufaktur("Toyota");
-    m1.setNoPlat("AB 1231 UA");
-    m1.setWarna("Merah");
+    Scanner sc = new Scanner(System.in);
+    Mobil m1 = new Mobil();
+
+    System.out.println("Masukkan merk mobil: ");
+    String merk = sc.nextLine();
+    m1.setManufaktur(merk);
+   
+    System.out.println("Masukkan nomor plat: ");
+    String noPlat = sc.nextLine();
+    m1.setNoPlat(noPlat);
+
+    System.out.println("MAsukkan warna mobil: ");
+    String warna = sc.nextLine();
+    m1.setWarna(warna);
+
+    System.out.println("Masukkan kecepatan mobil: ");
+    int kecepatan = sc.nextInt();
+    m1.setKecepatan(kecepatan);
+
+    System.out.println("Informasi berhasil disimpan");
     m1.displayMessage();
-    System.out.println("==================");
-    // instan objek baru bernama m2
-    Mobil m2 = new Mobil();
-    m2.setKecepatan(100);
-    m2.setManufaktur("Mitsubishi");
-    m2.setNoPlat("N 1134 AG");
-    m2.setWarna("pink");
-    m2.displayMessage();
-    System.out.println("==================");
-    // merubah warna dari objek m1
-    m1.setWarna("Hijau");
-    // menampilkan hasil perubahan
-    m1.displayMessage();
+
+    sc.close();
   }
 }
-    
